@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ひろきさん・さやこさん Wedding Crossword</title>
+<style>
+:root{--green:#29473f;--deep:#19342e;--sage:#8da397;--cream:#fbf7ef;--gold:#c9a75f;--pink:#e9c7c0;--white:#fff;--ink:#24312d}
+*{box-sizing:border-box} body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:linear-gradient(145deg,#f8f1e5,#eef4ef);min-height:100vh}
+body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(2px);opacity:.28;z-index:-1}
+body:before{left:-90px;top:-100px;background:radial-gradient(circle,var(--pink),transparent 68%)} body:after{right:-100px;bottom:-100px;background:radial-gradient(circle,#b8d4c3,transparent 68%)}
+header{text-align:center;padding:30px 16px 17px} .eyebrow{letter-spacing:.2em;color:var(--gold);font-weight:700;font-size:.8rem}.title{margin:7px 0 3px;color:var(--green);font-family:serif;font-size:clamp(1.8rem,5vw,3rem)}
+.subtitle{margin:0;color:#65776f;font-size:.95rem}.shell{width:min(1180px,94vw);margin:0 auto 34px;display:grid;grid-template-columns:minmax(350px,1.08fr) minmax(320px,.92fr);gap:22px;align-items:start}
+.card{background:rgba(255,255,255,.9);border:1px solid rgba(201,167,95,.35);border-radius:22px;box-shadow:0 14px 38px rgba(31,62,52,.1);padding:20px;min-width:0}.grid-wrap{overflow:hidden;padding:4px;display:flex;justify-content:center;width:100%}
+#grid{display:grid;width:min(100%,560px);aspect-ratio:1;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));gap:3px;touch-action:manipulation}
+.cell{position:relative;background:white;border:2px solid #9bb0a5;border-radius:5px;overflow:hidden}.cell.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,167,95,.22)}.cell.correct{background:#edf8ef;border-color:#69a474}.cell.wrong{background:#fff0ee;border-color:#d88172;animation:shake .25s}
+.cell input{width:100%;height:100%;border:0;outline:0;text-align:center;background:transparent;color:var(--deep);font-size:clamp(16px,3vw,23px);font-weight:800;padding:7px 1px 1px}.num{position:absolute;left:2px;top:0;font-size:8px;font-weight:800;color:#8b7040;z-index:2;pointer-events:none}
+.clue-title{margin:0 0 11px;color:var(--green);font-size:1.2rem}.clues{display:grid;gap:8px}.clue{width:100%;border:1px solid #d8e1dc;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);cursor:pointer;line-height:1.45;font-size:.93rem}.clue:hover,.clue.selected{border-color:var(--gold);background:#fffaf0}.badge{display:inline-grid;place-items:center;min-width:25px;height:25px;margin-right:7px;border-radius:50%;background:var(--green);color:white;font-weight:800;font-size:.78rem}.dir{color:#8b7040;font-weight:700;font-size:.78rem}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer;font-size:.9rem}.primary{background:var(--green);color:#fff}.secondary{background:#f1e5c9;color:#594821}.ghost{background:#eaf0ec;color:var(--green)}
+#message{min-height:24px;margin:13px 3px 0;font-weight:700;color:var(--green)}.guide{margin:0 0 13px;padding:10px 13px;border-left:4px solid var(--gold);background:#fffaf1;border-radius:6px;font-size:.88rem;line-height:1.55}
+.modal{position:fixed;inset:0;background:rgba(17,40,34,.65);display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.celebrate{width:min(560px,94vw);background:#fff;border-radius:26px;padding:34px 22px;text-align:center;box-shadow:0 20px 70px #0005;position:relative;overflow:hidden}.celebrate h2{font-family:serif;color:var(--green);font-size:clamp(1.7rem,6vw,2.7rem);margin:8px 0}.celebrate p{line-height:1.8}.rings{font-size:3rem}.close{margin-top:8px}.confetti{position:fixed;top:-20px;width:10px;height:18px;z-index:30;animation:fall 3.3s linear forwards}
+footer{text-align:center;color:#7a8b83;font-size:.78rem;padding:0 10px 24px}
+@keyframes fall{to{transform:translateY(105vh) rotate(760deg)}}@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@media(max-width:900px){.shell{grid-template-columns:1fr;max-width:720px}.card{padding:18px}.clues{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){header{padding:20px 12px 12px}.title{font-size:1.65rem}.subtitle{font-size:.82rem}.shell{width:calc(100vw - 16px);gap:12px;margin-bottom:20px}.card{padding:10px;border-radius:16px}.guide{font-size:.8rem;margin-bottom:9px;padding:8px 10px}.grid-wrap{padding:0}#grid{width:100%;gap:2px}.cell{border-width:1.3px;border-radius:3px}.cell input{font-size:16px;padding:5px 0 0}.num{font-size:7px;left:1px}.actions{gap:7px;margin-top:12px}.btn{min-height:44px;padding:10px 12px}.actions .primary{flex:1 0 100%}.actions .secondary,.actions .ghost{flex:1}.clues{grid-template-columns:1fr;gap:7px}.clue{min-height:48px;padding:9px 10px;font-size:.88rem}.clue-title{font-size:1.05rem;margin:3px 2px 9px}footer{padding-bottom:18px}}
+@media(min-width:601px) and (max-width:900px){#grid{width:min(74vw,580px)}.clue{min-height:62px;font-size:1rem}.btn{min-height:48px;font-size:1rem}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">WEDDING CROSSWORD</div><h1 class="title">同じ歩幅で、答えをつなごう</h1><p class="subtitle">Hiroki &amp; Sayako Wedding Story</p></header>
+<main class="shell">
+  <section class="card"><p class="guide">ヒントを選び、答えを<strong>ひらがな</strong>で入力してください。交差する文字が、お二人の物語をつないでいきます。</p><div class="grid-wrap"><div id="grid" aria-label="クロスワード盤面"></div></div><div class="actions"><button class="btn primary" id="check">答え合わせ</button><button class="btn secondary" id="hint">一文字ヒント</button><button class="btn ghost" id="reset">最初から</button></div><div id="message" aria-live="polite"></div></section>
+  <aside class="card"><h2 class="clue-title">お二人にまつわるヒント</h2><div class="clues" id="clues"></div></aside>
+</main>
+<footer>2026.9.12　歩幅を合わせて、幸せな未来へ</footer>
+<div class="modal" id="modal"><div class="celebrate"><div class="rings">💍</div><div class="eyebrow">CONGRATULATIONS</div><h2>すべて正解です！</h2><p><strong>ひろきさん・さやこさん<br>ご結婚おめでとうございます！</strong></p><p>たくさん笑い、支え合いながら、<br>いつまでも同じ歩幅で、幸せな未来へ。</p><button class="btn primary close" id="close">もう一度見る</button></div></div>
+<script>
+const entries=[
+ {n:1,a:'たっきゅう',r:1,c:5,d:'A',q:'ひろきさんがキャプテンを務めた部活動は？'},
+ {n:2,a:'きはらひろき',r:1,c:7,d:'D',q:'新郎のお名前は？（名字から）'},
+ {n:3,a:'おわらい',r:3,c:5,d:'A',q:'二人に共通する、笑顔になれる趣味は？'},
+ {n:4,a:'はるまき',r:6,c:4,d:'A',q:'さやこさんの得意料理は？'},
+ {n:5,a:'まなべさやこ',r:6,c:6,d:'D',q:'新婦のお名前は？（名字から）'},
+ {n:6,a:'ちいかわ',r:8,c:9,d:'D',q:'二人で楽しんでいるキャラクターは？'},
+ {n:7,a:'むかで',r:10,c:8,d:'A',q:'運動会で、みんなと足並みをそろえた競技は？'},
+ {n:8,a:'あわせて',r:11,c:8,d:'A',q:'歌のタイトル「歩幅を○○○○」に入る言葉は？'}
+];
+const grid=document.querySelector('#grid'), clues=document.querySelector('#clues'), msg=document.querySelector('#message');
+const cells=new Map(), membership=new Map(); let active=0;
+const key=(r,c)=>`${r},${c}`;
+entries.forEach((e,idx)=>{for(let i=0;i<e.a.length;i++){const r=e.r+(e.d==='D'?i:0),c=e.c+(e.d==='A'?i:0),k=key(r,c);if(!cells.has(k))cells.set(k,{r,c,ch:e.a[i],starts:[]});if(i===0)cells.get(k).starts.push(e.n);if(!membership.has(k))membership.set(k,[]);membership.get(k).push(idx)}});
+for(let r=1;r<=12;r++)for(let c=1;c<=12;c++){const k=key(r,c),data=cells.get(k);if(!data)continue;const box=document.createElement('div');box.className='cell';box.style.gridRow=r;box.style.gridColumn=c;box.dataset.key=k;if(data.starts.length){const n=document.createElement('span');n.className='num';n.textContent=data.starts.join('/');box.append(n)}const inp=document.createElement('input');inp.maxLength=1;inp.autocomplete='off';inp.inputMode='text';inp.setAttribute('aria-label',`マス ${r}-${c}`);box.append(inp);grid.append(box);
+ inp.addEventListener('focus',()=>{const m=membership.get(k);if(!m.includes(active))selectEntry(m[0],false)});inp.addEventListener('input',()=>{inp.value=normalize(inp.value).slice(-1);clearState(box);advance(k)});inp.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!inp.value){ev.preventDefault();advance(k,-1)}})}
+entries.forEach((e,i)=>{const b=document.createElement('button');b.className='clue';b.innerHTML=`<span class="badge">${e.n}</span><span class="dir">${e.d==='A'?'ヨコ':'タテ'}</span>　${e.q}`;b.onclick=()=>selectEntry(i,true);clues.append(b)});
+function normalize(s){return s.normalize('NFKC').replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-0x60)).replace(/[^ぁ-んー]/g,'')}
+function entryKeys(e){return [...e.a].map((_,i)=>key(e.r+(e.d==='D'?i:0),e.c+(e.d==='A'?i:0)))}
+function selectEntry(i,focus=true){active=i;document.querySelectorAll('.clue').forEach((x,j)=>x.classList.toggle('selected',j===i));document.querySelectorAll('.cell').forEach(x=>x.classList.remove('active'));const ks=entryKeys(entries[i]);ks.forEach(k=>document.querySelector(`[data-key="${k}"]`).classList.add('active'));if(focus){const target=ks.map(k=>document.querySelector(`[data-key="${k}"] input`)).find(x=>!x.value)||document.querySelector(`[data-key="${ks[0]}"] input`);target.focus()}}
+function advance(k,delta=1){const ks=entryKeys(entries[active]),i=ks.indexOf(k),next=ks[i+delta];if(next)document.querySelector(`[data-key="${next}"] input`).focus()}
+function clearState(box){box.classList.remove('correct','wrong');msg.textContent=''}
+document.querySelector('#check').onclick=()=>{let wrong=0,blank=0;cells.forEach((v,k)=>{const b=document.querySelector(`[data-key="${k}"]`),inp=b.querySelector('input');b.classList.remove('correct','wrong');if(!inp.value)blank++;else if(normalize(inp.value)===v.ch)b.classList.add('correct');else{b.classList.add('wrong');wrong++}});if(!wrong&&!blank){msg.textContent='全問正解です！';celebrate()}else if(wrong)msg.textContent=`おしい！違う文字が ${wrong} マスあります。`;else msg.textContent=`あと ${blank} マスです。`};
+document.querySelector('#hint').onclick=()=>{const ks=entryKeys(entries[active]);const k=ks.find(k=>{const i=document.querySelector(`[data-key="${k}"] input`);return normalize(i.value)!==cells.get(k).ch});if(!k){msg.textContent='この答えは完成しています。';return}const inp=document.querySelector(`[data-key="${k}"] input`);inp.value=cells.get(k).ch;inp.parentElement.classList.add('correct');msg.textContent='一文字入りました。続きを考えてみましょう。';advance(k)};
+document.querySelector('#reset').onclick=()=>{if(!confirm('入力した文字をすべて消しますか？'))return;document.querySelectorAll('.cell input').forEach(i=>i.value='');document.querySelectorAll('.cell').forEach(x=>x.classList.remove('correct','wrong'));msg.textContent='最初から挑戦できます。';selectEntry(0,false)};
+function celebrate(){document.querySelector('#modal').classList.add('show');const colors=['#c9a75f','#e9c7c0','#83a994','#fff','#e0a45e'];for(let i=0;i<85;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*1.2+'s';p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.append(p);setTimeout(()=>p.remove(),4700)}}
+document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.remove('show');selectEntry(0,false);
+</script>
+</body></html>
