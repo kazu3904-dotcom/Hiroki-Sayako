@@ -32,7 +32,7 @@
     .progress-percent{color:#7b8a84;font:700 12px Arial,sans-serif}
     .celebrate-again{display:none;width:100%;margin:14px 0 -3px;padding:11px;border:1px solid #d5ae65;border-radius:12px;color:#815e21;background:#fff8e8;cursor:pointer;font-weight:700}
     .celebrate-again.show{display:block}
-    .board{--gap:5px;width:min(100%,430px);aspect-ratio:8/12;margin:22px auto 10px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(12,1fr);gap:var(--gap)}
+    .board{--gap:5px;width:min(100%,430px);aspect-ratio:8/11;margin:22px auto 10px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(11,1fr);gap:var(--gap)}
     .cell{position:relative;min-width:0;padding:0;border:1.5px solid #a9beb5;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(45,77,66,.06);transition:.18s ease}
     .cell.active{border-color:var(--gold);background:#fff9ec;box-shadow:0 0 0 2px rgba(201,150,60,.16);transform:translateY(-1px)}
     .cell.filled{background:#f2f7f4}
@@ -54,6 +54,7 @@
     .input-row button:active{transform:scale(.98)}
     .save-message{height:18px;margin:7px 2px 0;color:#567e6e;font-size:12px;opacity:0;transition:.2s}
     .save-message.show{opacity:1}
+    .save-message.incorrect{color:#b05248;font-weight:700}
     .clue-list{padding:12px}
     .list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 10px 13px}
     .list-heading h2{margin:0;color:var(--ink);font-size:20px}
@@ -61,6 +62,8 @@
     .clue{width:100%;min-height:60px;display:grid;grid-template-columns:34px 40px 1fr 14px;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:15px;background:#fff;color:#29342f;cursor:pointer;transition:.18s ease}
     .clue:hover,.clue.selected{border-color:#d2a555;background:#fffbf3}
     .clue.selected{box-shadow:inset 3px 0 #d2a555}
+    .clue.incorrect{border-color:#e4b6b0;background:#fffafa}
+    .clue.incorrect .clue-number{background:#a94d43}
     .clue-number{width:31px;height:31px;font-size:13px}
     .direction{color:#9a722d;font-size:12px;font-weight:700}
     .direction.vertical{color:#5d8475}
@@ -163,15 +166,15 @@
     "use strict";
 
     const clues = [
-      {id:1,direction:"ヨコ",text:"ひろきさんがキャプテンを務めた部活動は？",length:5,row:0,col:1,dr:0,dc:1},
-      {id:2,direction:"タテ",text:"新郎のお名前は？（名字から）",length:6,row:0,col:3,dr:1,dc:0},
-      {id:3,direction:"ヨコ",text:"二人に共通する、笑顔になれる趣味は？",length:4,row:2,col:1,dr:0,dc:1},
-      {id:4,direction:"ヨコ",text:"ひろきさんの得意料理は？",length:4,row:5,col:0,dr:0,dc:1},
-      {id:5,direction:"タテ",text:"さやこさんの得意料理は？",length:5,row:5,col:0,dr:1,dc:0},
-      {id:6,direction:"タテ",text:"新婦のお名前は？（名字から）",length:6,row:5,col:2,dr:1,dc:0},
-      {id:7,direction:"タテ",text:"二人で楽しんでいるキャラクターは？",length:4,row:7,col:5,dr:1,dc:0},
-      {id:8,direction:"ヨコ",text:"運動会で、みんなと足並みをそろえた競技は？",length:3,row:10,col:4,dr:0,dc:1},
-      {id:9,direction:"ヨコ",text:"歌のタイトル『歩幅を○○○○』に入る言葉は？",length:4,row:11,col:4,dr:0,dc:1}
+      {id:1,direction:"ヨコ",text:"ひろきさんがキャプテンを務めた部活動は？",answer:"たっきゅう",length:5,row:0,col:1,dr:0,dc:1},
+      {id:2,direction:"タテ",text:"新郎のお名前は？（名字から）",answer:"きはらひろき",length:6,row:0,col:3,dr:1,dc:0},
+      {id:3,direction:"ヨコ",text:"二人に共通する、笑顔になれる趣味は？",answer:"おわらい",length:4,row:2,col:1,dr:0,dc:1},
+      {id:4,direction:"ヨコ",text:"ひろきさんの得意料理は？",answer:"はるまき",length:4,row:5,col:0,dr:0,dc:1},
+      {id:5,direction:"タテ",text:"さやこさんの得意料理は？",answer:"はんばーぐ",length:5,row:5,col:0,dr:1,dc:0},
+      {id:6,direction:"タテ",text:"新婦のお名前は？（名字から）",answer:"まなべさやこ",length:6,row:5,col:2,dr:1,dc:0},
+      {id:7,direction:"タテ",text:"二人で楽しんでいるキャラクターは？",answer:"ちいかわ",length:4,row:7,col:5,dr:1,dc:0},
+      {id:8,direction:"ヨコ",text:"運動会で、みんなと足並みをそろえた競技は？",answer:"むかで",length:3,row:9,col:4,dr:0,dc:1},
+      {id:9,direction:"ヨコ",text:"歌のタイトル『歩幅を○○○○』に入る言葉は？",answer:"あわせて",length:4,row:10,col:4,dr:0,dc:1}
     ];
 
     const storageKey = "wedding-crossword-answers";
@@ -200,8 +203,9 @@
       return false;
     }
     function completedCount() {
-      return clues.filter(clue => Array.from(answers[clue.id] || "").length === clue.length).length;
+      return clues.filter(clue => isCorrect(clue, answers[clue.id])).length;
     }
+    function isCorrect(clue, value) { return normalize(value || "") === clue.answer; }
     function saveAnswers() {
       try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch (_) {}
     }
@@ -259,14 +263,15 @@
     function renderClues() {
       clueContainer.replaceChildren();
       clues.forEach(clue => {
-        const done = Array.from(answers[clue.id] || "").length === clue.length;
+        const done = isCorrect(clue, answers[clue.id]);
+        const incorrect = Boolean(answers[clue.id]) && !done;
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "clue" + (clue.id === activeId ? " selected" : "");
+        button.className = "clue" + (clue.id === activeId ? " selected" : "") + (incorrect ? " incorrect" : "");
 
         const number = document.createElement("span");
         number.className = "clue-number";
-        number.textContent = done ? "✓" : String(clue.id);
+        number.textContent = done ? "✓" : incorrect ? "!" : String(clue.id);
         const direction = document.createElement("span");
         direction.className = "direction" + (clue.direction === "タテ" ? " vertical" : "");
         direction.textContent = clue.direction;
@@ -331,18 +336,26 @@
       answers[activeId] = value;
       input.value = value;
       saveAnswers();
-      saveMessage.classList.add("show");
+      const answerIsCorrect = isCorrect(clue, value);
       render();
-      saveMessage.classList.add("show");
+      saveMessage.textContent = answerIsCorrect ? "✓ 正解です！" : "もう一度考えてみましょう";
+      saveMessage.className = "save-message show " + (answerIsCorrect ? "correct" : "incorrect");
+
+      if (!answerIsCorrect) return;
 
       if (completedCount() === clues.length) {
         setTimeout(showCelebration,450);
         return;
       }
       if (Array.from(value).length === clue.length) {
-        const next = clues.find(item => Array.from(answers[item.id] || "").length !== item.length);
+        const next = clues.find(item => !isCorrect(item, answers[item.id]));
         if (next) setTimeout(() => choose(next.id),550);
       }
+    });
+
+    input.addEventListener("input", () => {
+      saveMessage.textContent = "";
+      saveMessage.className = "save-message";
     });
 
     document.getElementById("celebrate-again").addEventListener("click",showCelebration);
