@@ -1,67 +1,370 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ひろきさん・さやこさん Wedding Crossword</title>
-<style>
-:root{--green:#29473f;--deep:#19342e;--sage:#8da397;--cream:#fbf7ef;--gold:#c9a75f;--pink:#e9c7c0;--white:#fff;--ink:#24312d}
-*{box-sizing:border-box} body{margin:0;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;color:var(--ink);background:linear-gradient(145deg,#f8f1e5,#eef4ef);min-height:100vh}
-body:before,body:after{content:"";position:fixed;width:280px;height:280px;border-radius:50%;filter:blur(2px);opacity:.28;z-index:-1}
-body:before{left:-90px;top:-100px;background:radial-gradient(circle,var(--pink),transparent 68%)} body:after{right:-100px;bottom:-100px;background:radial-gradient(circle,#b8d4c3,transparent 68%)}
-header{text-align:center;padding:30px 16px 17px} .eyebrow{letter-spacing:.2em;color:var(--gold);font-weight:700;font-size:.8rem}.title{margin:7px 0 3px;color:var(--green);font-family:serif;font-size:clamp(1.8rem,5vw,3rem)}
-.subtitle{margin:0;color:#65776f;font-size:.95rem}.shell{width:min(1180px,94vw);margin:0 auto 34px;display:grid;grid-template-columns:minmax(350px,1.08fr) minmax(320px,.92fr);gap:22px;align-items:start}
-.card{background:rgba(255,255,255,.9);border:1px solid rgba(201,167,95,.35);border-radius:22px;box-shadow:0 14px 38px rgba(31,62,52,.1);padding:20px;min-width:0}.grid-wrap{overflow:hidden;padding:4px;display:flex;justify-content:center;width:100%}
-#grid{display:grid;width:min(100%,560px);aspect-ratio:1;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,minmax(0,1fr));gap:3px;touch-action:manipulation}
-.cell{position:relative;background:white;border:2px solid #9bb0a5;border-radius:5px;overflow:hidden}.cell.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,167,95,.22)}.cell.correct{background:#edf8ef;border-color:#69a474}.cell.wrong{background:#fff0ee;border-color:#d88172;animation:shake .25s}
-.cell input{width:100%;height:100%;border:0;outline:0;text-align:center;background:transparent;color:var(--deep);font-size:clamp(16px,3vw,23px);font-weight:800;padding:7px 1px 1px}.num{position:absolute;left:2px;top:0;font-size:8px;font-weight:800;color:#8b7040;z-index:2;pointer-events:none}
-.clue-title{margin:0 0 11px;color:var(--green);font-size:1.2rem}.clues{display:grid;gap:8px}.clue{width:100%;border:1px solid #d8e1dc;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;color:var(--ink);cursor:pointer;line-height:1.45;font-size:.93rem}.clue:hover,.clue.selected{border-color:var(--gold);background:#fffaf0}.badge{display:inline-grid;place-items:center;min-width:25px;height:25px;margin-right:7px;border-radius:50%;background:var(--green);color:white;font-weight:800;font-size:.78rem}.dir{color:#8b7040;font-weight:700;font-size:.78rem}
-.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:999px;padding:11px 17px;font-weight:800;cursor:pointer;font-size:.9rem}.primary{background:var(--green);color:#fff}.secondary{background:#f1e5c9;color:#594821}.ghost{background:#eaf0ec;color:var(--green)}
-#message{min-height:24px;margin:13px 3px 0;font-weight:700;color:var(--green)}.guide{margin:0 0 13px;padding:10px 13px;border-left:4px solid var(--gold);background:#fffaf1;border-radius:6px;font-size:.88rem;line-height:1.55}
-.modal{position:fixed;inset:0;background:rgba(17,40,34,.65);display:none;place-items:center;padding:20px;z-index:20}.modal.show{display:grid}.celebrate{width:min(560px,94vw);background:#fff;border-radius:26px;padding:34px 22px;text-align:center;box-shadow:0 20px 70px #0005;position:relative;overflow:hidden}.celebrate h2{font-family:serif;color:var(--green);font-size:clamp(1.7rem,6vw,2.7rem);margin:8px 0}.celebrate p{line-height:1.8}.rings{font-size:3rem}.close{margin-top:8px}.confetti{position:fixed;top:-20px;width:10px;height:18px;z-index:30;animation:fall 3.3s linear forwards}
-footer{text-align:center;color:#7a8b83;font-size:.78rem;padding:0 10px 24px}
-@keyframes fall{to{transform:translateY(105vh) rotate(760deg)}}@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
-@media(max-width:900px){.shell{grid-template-columns:1fr;max-width:720px}.card{padding:18px}.clues{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){header{padding:20px 12px 12px}.title{font-size:1.65rem}.subtitle{font-size:.82rem}.shell{width:calc(100vw - 16px);gap:12px;margin-bottom:20px}.card{padding:10px;border-radius:16px}.guide{font-size:.8rem;margin-bottom:9px;padding:8px 10px}.grid-wrap{padding:0}#grid{width:100%;gap:2px}.cell{border-width:1.3px;border-radius:3px}.cell input{font-size:16px;padding:5px 0 0}.num{font-size:7px;left:1px}.actions{gap:7px;margin-top:12px}.btn{min-height:44px;padding:10px 12px}.actions .primary{flex:1 0 100%}.actions .secondary,.actions .ghost{flex:1}.clues{grid-template-columns:1fr;gap:7px}.clue{min-height:48px;padding:9px 10px;font-size:.88rem}.clue-title{font-size:1.05rem;margin:3px 2px 9px}footer{padding-bottom:18px}}
-@media(min-width:601px) and (max-width:900px){#grid{width:min(74vw,580px)}.clue{min-height:62px;font-size:1rem}.btn{min-height:48px;font-size:1rem}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="結婚式で楽しむ、ふたりにまつわるクロスワード">
+  <title>ふたりをつなぐクロスワード</title>
+  <style>
+    :root{--ink:#243f38;--gold:#c9963c;--cream:#f8f4ea;--sage:#8da99d;--line:#d8e1dc}
+    *{box-sizing:border-box}
+    html{background:#f4f5ef}
+    body{margin:0;color:#25332f;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;background:radial-gradient(circle at 12% 8%,#fff8e9 0,transparent 29%),linear-gradient(135deg,#f9f7f0,#eef2eb)}
+    body.modal-open{overflow:hidden}
+    button,input{font:inherit}
+    button{-webkit-tap-highlight-color:transparent}
+    main{min-height:100vh;padding:40px clamp(18px,4vw,64px) 24px}
+    .hero{max-width:1120px;margin:0 auto 28px;text-align:center}
+    .eyebrow{margin:0 0 10px;color:#9b722d;font:700 12px/1.2 Arial,sans-serif;letter-spacing:.2em}
+    h1{margin:0;color:var(--ink);font-size:clamp(32px,5vw,54px);font-weight:500;letter-spacing:.08em;line-height:1.25}
+    .lead{margin:12px 0 0;color:#65736e;font-size:15px}
+    .mobile-break{display:none}
+    .app-shell{max-width:1120px;margin:auto;display:grid;grid-template-columns:minmax(380px,.95fr) minmax(460px,1.05fr);gap:24px;align-items:start}
+    .board-panel,.answer-card,.clue-list{background:rgba(255,255,255,.94);border:1px solid rgba(201,150,60,.28);border-radius:24px;box-shadow:0 18px 50px rgba(45,67,59,.09)}
+    .board-panel{padding:24px;position:sticky;top:18px}
+    .progress-row{display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid #ece9df}
+    .progress-count{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+    .progress-label{color:#6d7773;font-size:12px}
+    .progress-row strong{color:var(--ink);font:700 24px Arial,sans-serif}
+    .progress-row small{color:#99a29e;font-size:13px}
+    .progress-track{flex:1;height:8px;border-radius:99px;background:#e7ece9;overflow:hidden}
+    .progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d4a54d,#8ea99e);transition:width .35s ease}
+    .progress-percent{color:#7b8a84;font:700 12px Arial,sans-serif}
+    .celebrate-again{display:none;width:100%;margin:14px 0 -3px;padding:11px;border:1px solid #d5ae65;border-radius:12px;color:#815e21;background:#fff8e8;cursor:pointer;font-weight:700}
+    .celebrate-again.show{display:block}
+    .board{--gap:5px;width:min(100%,430px);aspect-ratio:8/12;margin:22px auto 10px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(12,1fr);gap:var(--gap)}
+    .cell{position:relative;min-width:0;padding:0;border:1.5px solid #a9beb5;border-radius:7px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 2px 0 rgba(45,77,66,.06);transition:.18s ease}
+    .cell.active{border-color:var(--gold);background:#fff9ec;box-shadow:0 0 0 2px rgba(201,150,60,.16);transform:translateY(-1px)}
+    .cell.filled{background:#f2f7f4}
+    .cell-number{position:absolute;top:2px;left:3px;color:#9a722d;font:700 clamp(7px,1vw,10px) Arial,sans-serif}
+    .cell-char{font-size:clamp(15px,2.1vw,23px)}
+    .board-help{margin:14px 0 0;text-align:center;color:#7d8984;font-size:12px}
+    .play-panel{display:flex;flex-direction:column;gap:18px}
+    .answer-card{padding:25px 26px 18px;border-color:rgba(201,150,60,.65)}
+    .question-meta{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .question-number,.clue-number{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:white;font:700 15px Arial,sans-serif}
+    .question-direction{color:#9b722d;font-size:14px}
+    .question-length{margin-left:auto;color:#77827e;font-style:normal;font-size:12px}
+    .answer-card h2{margin:0 0 21px;font-size:19px;font-weight:500;line-height:1.65}
+    form label{display:block;margin-bottom:7px;color:#56655f;font-size:12px;font-weight:700}
+    .input-row{display:grid;grid-template-columns:1fr auto;gap:9px}
+    input{width:100%;min-height:52px;padding:0 16px;border:1.5px solid #bdc9c3;border-radius:12px;outline:none;background:#fff;font-size:20px;letter-spacing:.12em}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,60,.15)}
+    .input-row button{min-height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:white;cursor:pointer;font-size:14px;font-weight:700}
+    .input-row button:active{transform:scale(.98)}
+    .save-message{height:18px;margin:7px 2px 0;color:#567e6e;font-size:12px;opacity:0;transition:.2s}
+    .save-message.show{opacity:1}
+    .clue-list{padding:12px}
+    .list-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:8px 10px 13px}
+    .list-heading h2{margin:0;color:var(--ink);font-size:20px}
+    .list-heading span{color:#87918d;font-size:11px}
+    .clue{width:100%;min-height:60px;display:grid;grid-template-columns:34px 40px 1fr 14px;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;text-align:left;border:1px solid var(--line);border-radius:15px;background:#fff;color:#29342f;cursor:pointer;transition:.18s ease}
+    .clue:hover,.clue.selected{border-color:#d2a555;background:#fffbf3}
+    .clue.selected{box-shadow:inset 3px 0 #d2a555}
+    .clue-number{width:31px;height:31px;font-size:13px}
+    .direction{color:#9a722d;font-size:12px;font-weight:700}
+    .direction.vertical{color:#5d8475}
+    .clue-text{font-size:14px;line-height:1.45}
+    .chevron{color:#9ba49f;font:24px Arial,sans-serif}
+    footer{max-width:1120px;margin:28px auto 0;text-align:center;color:#89938f;font-size:11px;letter-spacing:.08em}
+    .celebration{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;overflow:hidden;background:rgba(25,48,41,.84);backdrop-filter:blur(8px);animation:fade-in .5s ease both}
+    .celebration[hidden]{display:none}
+    .celebration-card{position:relative;width:min(100%,520px);padding:48px 28px 35px;overflow:hidden;border:1px solid rgba(232,196,126,.7);border-radius:30px;text-align:center;background:radial-gradient(circle at 50% 0,#fffdf5,#f8f2e5 70%);box-shadow:0 30px 90px rgba(0,0,0,.3);animation:celebrate-in .75s cubic-bezier(.2,.8,.2,1) both}
+    .celebration-card::before,.celebration-card::after{content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(196,148,59,.2);border-radius:50%}
+    .celebration-card::before{top:-75px;left:-55px}.celebration-card::after{right:-65px;bottom:-90px}
+    .rings{height:54px;display:flex;justify-content:center;align-items:center;margin-bottom:8px}
+    .rings span{width:48px;height:48px;border:4px solid #c89940;border-radius:50%;box-shadow:inset 0 0 0 2px #f7dd9e}
+    .rings span+span{margin-left:-13px}
+    .complete-kicker{margin:0 0 8px;color:#a77a2c;font:700 11px Arial,sans-serif;letter-spacing:.28em}
+    .celebration-card h2{margin:0;color:var(--ink);font-size:clamp(30px,7vw,43px);font-weight:500;letter-spacing:.06em}
+    .complete-message{margin:16px 0;color:#596b64;font-size:15px;line-height:1.9}
+    .couple-name{display:flex;justify-content:center;align-items:center;gap:16px;margin:18px auto;padding:16px 8px;border-top:1px solid #decda9;border-bottom:1px solid #decda9;color:#304a42;font:500 20px/1 Arial,sans-serif;letter-spacing:.12em}
+    .couple-name b{color:#c39137;font-family:serif;font-size:25px}
+    .thanks{margin:20px 0 24px;color:#53635d;font-size:13px;line-height:2}
+    .celebration-card button{min-height:50px;padding:0 26px;border:0;border-radius:99px;background:var(--ink);color:#fff;cursor:pointer;font-size:13px;font-weight:700}
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .confetti i{position:absolute;top:-8%;width:9px;height:16px;border-radius:3px;background:var(--confetti-color);animation-name:confetti-fall;animation-duration:var(--duration);animation-delay:var(--delay);animation-timing-function:linear;animation-iteration-count:infinite;transform:rotate(var(--rotation))}
+    @keyframes fade-in{from{opacity:0}}
+    @keyframes celebrate-in{from{opacity:0;transform:translateY(30px) scale(.93)}to{opacity:1;transform:none}}
+    @keyframes confetti-fall{to{top:110%;transform:translateX(var(--drift)) rotate(720deg)}}
+    @media(max-width:820px){
+      main{padding:25px 14px 20px}.hero{margin-bottom:20px}.mobile-break{display:block}.lead{font-size:13px}
+      .app-shell{display:flex;flex-direction:column;gap:14px}.board-panel{position:static;width:100%;padding:17px;border-radius:20px}
+      .board{width:min(100%,340px);margin-top:16px}.play-panel{display:contents}
+      .answer-card{order:2;width:100%;padding:19px 17px 12px;border-radius:20px;position:sticky;bottom:8px;z-index:5;box-shadow:0 10px 35px rgba(38,58,51,.18)}
+      .clue-list{order:3;width:100%;border-radius:20px}.input-row{grid-template-columns:1fr}.input-row button{width:100%}
+      .answer-card h2{font-size:16px;margin-bottom:14px}input{font-size:18px}.list-heading{display:block}.list-heading span{display:block;margin-top:4px}
+      .clue{grid-template-columns:31px 36px 1fr 12px;gap:8px;padding:8px}.clue-text{font-size:13px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.confetti i{animation:none}.celebration,.celebration-card{animation:none}}
+  </style>
 </head>
 <body>
-<header><div class="eyebrow">WEDDING CROSSWORD</div><h1 class="title">同じ歩幅で、答えをつなごう</h1><p class="subtitle">Hiroki &amp; Sayako Wedding Story</p></header>
-<main class="shell">
-  <section class="card"><p class="guide">ヒントを選び、答えを<strong>ひらがな</strong>で入力してください。交差する文字が、お二人の物語をつないでいきます。</p><div class="grid-wrap"><div id="grid" aria-label="クロスワード盤面"></div></div><div class="actions"><button class="btn primary" id="check">答え合わせ</button><button class="btn secondary" id="hint">一文字ヒント</button><button class="btn ghost" id="reset">最初から</button></div><div id="message" aria-live="polite"></div></section>
-  <aside class="card"><h2 class="clue-title">お二人にまつわるヒント</h2><div class="clues" id="clues"></div></aside>
-</main>
-<footer>2026.9.12　歩幅を合わせて、幸せな未来へ</footer>
-<div class="modal" id="modal"><div class="celebrate"><div class="rings">💍</div><div class="eyebrow">CONGRATULATIONS</div><h2>すべて正解です！</h2><p><strong>ひろきさん・さやこさん<br>ご結婚おめでとうございます！</strong></p><p>たくさん笑い、支え合いながら、<br>いつまでも同じ歩幅で、幸せな未来へ。</p><button class="btn primary close" id="close">もう一度見る</button></div></div>
-<script>
-const entries=[
- {n:1,a:'たっきゅう',r:1,c:5,d:'A',q:'ひろきさんがキャプテンを務めた部活動は？'},
- {n:2,a:'きはらひろき',r:1,c:7,d:'D',q:'新郎のお名前は？（名字から）'},
- {n:3,a:'おわらい',r:3,c:5,d:'A',q:'二人に共通する、笑顔になれる趣味は？'},
- {n:4,a:'はるまき',r:6,c:4,d:'A',q:'ひろきさんの得意料理は？'},
- {n:5,a:'はんばーぐ',r:6,c:4,d:'D',q:'さやこさんの得意料理は？'},
- {n:6,a:'まなべさやこ',r:6,c:6,d:'D',q:'新婦のお名前は？（名字から）'},
- {n:7,a:'ちいかわ',r:8,c:9,d:'D',q:'二人で楽しんでいるキャラクターは？'},
- {n:8,a:'むかで',r:10,c:8,d:'A',q:'運動会で、みんなと足並みをそろえた競技は？'},
- {n:9,a:'あわせて',r:11,c:8,d:'A',q:'歌のタイトル「歩幅を○○○○」に入る言葉は？'}
-];
-const grid=document.querySelector('#grid'), clues=document.querySelector('#clues'), msg=document.querySelector('#message');
-const cells=new Map(), membership=new Map(); let active=0;
-const key=(r,c)=>`${r},${c}`;
-entries.forEach((e,idx)=>{for(let i=0;i<e.a.length;i++){const r=e.r+(e.d==='D'?i:0),c=e.c+(e.d==='A'?i:0),k=key(r,c);if(!cells.has(k))cells.set(k,{r,c,ch:e.a[i],starts:[]});if(i===0)cells.get(k).starts.push(e.n);if(!membership.has(k))membership.set(k,[]);membership.get(k).push(idx)}});
-for(let r=1;r<=12;r++)for(let c=1;c<=12;c++){const k=key(r,c),data=cells.get(k);if(!data)continue;const box=document.createElement('div');box.className='cell';box.style.gridRow=r;box.style.gridColumn=c;box.dataset.key=k;if(data.starts.length){const n=document.createElement('span');n.className='num';n.textContent=data.starts.join('/');box.append(n)}const inp=document.createElement('input');inp.maxLength=1;inp.autocomplete='off';inp.inputMode='text';inp.setAttribute('aria-label',`マス ${r}-${c}`);box.append(inp);grid.append(box);
- inp.addEventListener('focus',()=>{const m=membership.get(k);if(!m.includes(active))selectEntry(m[0],false)});inp.addEventListener('input',()=>{inp.value=normalize(inp.value).slice(-1);clearState(box);advance(k)});inp.addEventListener('keydown',ev=>{if(ev.key==='Backspace'&&!inp.value){ev.preventDefault();advance(k,-1)}})}
-entries.forEach((e,i)=>{const b=document.createElement('button');b.className='clue';b.innerHTML=`<span class="badge">${e.n}</span><span class="dir">${e.d==='A'?'ヨコ':'タテ'}</span>　${e.q}`;b.onclick=()=>selectEntry(i,true);clues.append(b)});
-function normalize(s){return s.normalize('NFKC').replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-0x60)).replace(/[^ぁ-んー]/g,'')}
-function entryKeys(e){return [...e.a].map((_,i)=>key(e.r+(e.d==='D'?i:0),e.c+(e.d==='A'?i:0)))}
-function selectEntry(i,focus=true){active=i;document.querySelectorAll('.clue').forEach((x,j)=>x.classList.toggle('selected',j===i));document.querySelectorAll('.cell').forEach(x=>x.classList.remove('active'));const ks=entryKeys(entries[i]);ks.forEach(k=>document.querySelector(`[data-key="${k}"]`).classList.add('active'));if(focus){const target=ks.map(k=>document.querySelector(`[data-key="${k}"] input`)).find(x=>!x.value)||document.querySelector(`[data-key="${ks[0]}"] input`);target.focus()}}
-function advance(k,delta=1){const ks=entryKeys(entries[active]),i=ks.indexOf(k),next=ks[i+delta];if(next)document.querySelector(`[data-key="${next}"] input`).focus()}
-function clearState(box){box.classList.remove('correct','wrong');msg.textContent=''}
-document.querySelector('#check').onclick=()=>{let wrong=0,blank=0;cells.forEach((v,k)=>{const b=document.querySelector(`[data-key="${k}"]`),inp=b.querySelector('input');b.classList.remove('correct','wrong');if(!inp.value)blank++;else if(normalize(inp.value)===v.ch)b.classList.add('correct');else{b.classList.add('wrong');wrong++}});if(!wrong&&!blank){msg.textContent='全問正解です！';celebrate()}else if(wrong)msg.textContent=`おしい！違う文字が ${wrong} マスあります。`;else msg.textContent=`あと ${blank} マスです。`};
-document.querySelector('#hint').onclick=()=>{const ks=entryKeys(entries[active]);const k=ks.find(k=>{const i=document.querySelector(`[data-key="${k}"] input`);return normalize(i.value)!==cells.get(k).ch});if(!k){msg.textContent='この答えは完成しています。';return}const inp=document.querySelector(`[data-key="${k}"] input`);inp.value=cells.get(k).ch;inp.parentElement.classList.add('correct');msg.textContent='一文字入りました。続きを考えてみましょう。';advance(k)};
-document.querySelector('#reset').onclick=()=>{if(!confirm('入力した文字をすべて消しますか？'))return;document.querySelectorAll('.cell input').forEach(i=>i.value='');document.querySelectorAll('.cell').forEach(x=>x.classList.remove('correct','wrong'));msg.textContent='最初から挑戦できます。';selectEntry(0,false)};
-function celebrate(){document.querySelector('#modal').classList.add('show');const colors=['#c9a75f','#e9c7c0','#83a994','#fff','#e0a45e'];for(let i=0;i<85;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=colors[i%colors.length];p.style.animationDelay=Math.random()*1.2+'s';p.style.transform=`rotate(${Math.random()*180}deg)`;document.body.append(p);setTimeout(()=>p.remove(),4700)}}
-document.querySelector('#close').onclick=()=>document.querySelector('#modal').classList.remove('show');selectEntry(0,false);
-</script>
-</body></html>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">HIROKI &amp; SAYAKO WEDDING</p>
+      <h1>ふたりをつなぐ<br class="mobile-break">クロスワード</h1>
+      <p class="lead">思い出をたどりながら、9つの言葉を完成させよう</p>
+    </header>
+
+    <div class="app-shell">
+      <section class="board-panel" aria-label="クロスワード盤面">
+        <div class="progress-row">
+          <div class="progress-count"><span class="progress-label">完成まで</span><strong><span id="completed-count">0</span><small> / 9</small></strong></div>
+          <div class="progress-track" id="progress-track" aria-label="進捗 0%"><span id="progress-bar" style="width:0"></span></div>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <button type="button" class="celebrate-again" id="celebrate-again">完成のお祝いを見る ✦</button>
+        <div class="board" id="board"></div>
+        <p class="board-help">ヒントか盤面のマスをタップして答えよう</p>
+      </section>
+
+      <section class="play-panel">
+        <div class="answer-card">
+          <div class="question-meta">
+            <span class="question-number" id="question-number">1</span>
+            <b class="question-direction" id="question-direction">ヨコ</b>
+            <em class="question-length" id="question-length">5文字</em>
+          </div>
+          <h2 id="question-text"></h2>
+          <form id="answer-form">
+            <label for="answer">答えをひらがなで入力</label>
+            <div class="input-row">
+              <input id="answer" inputmode="text" autocomplete="off" placeholder="5文字">
+              <button type="submit">マスに入れる</button>
+            </div>
+            <p class="save-message" id="save-message" aria-live="polite">✓ マスに入りました</p>
+          </form>
+        </div>
+
+        <div class="clue-list">
+          <div class="list-heading"><h2>ヒント一覧</h2><span>答えた問題は自動保存されます</span></div>
+          <div id="clues"></div>
+        </div>
+      </section>
+    </div>
+    <footer>おふたりのことを思い浮かべて、ゆっくりお楽しみください</footer>
+  </main>
+
+  <div class="celebration" id="celebration" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="celebration-card">
+      <div class="rings" aria-hidden="true"><span></span><span></span></div>
+      <p class="complete-kicker">CONGRATULATIONS</p>
+      <h2 id="complete-title">クロスワード完成！</h2>
+      <p class="complete-message">最後まで挑戦してくださり<br>ありがとうございます</p>
+      <div class="couple-name">HIROKI <b>&amp;</b> SAYAKO</div>
+      <p class="thanks">今日という日を皆さまと迎えられたことを<br>心からうれしく思います。<br>これからもふたりをよろしくお願いします。</p>
+      <button type="button" id="close-celebration">クロスワードに戻る</button>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const clues = [
+      {id:1,direction:"ヨコ",text:"ひろきさんがキャプテンを務めた部活動は？",length:5,row:0,col:1,dr:0,dc:1},
+      {id:2,direction:"タテ",text:"新郎のお名前は？（名字から）",length:6,row:0,col:3,dr:1,dc:0},
+      {id:3,direction:"ヨコ",text:"二人に共通する、笑顔になれる趣味は？",length:4,row:2,col:1,dr:0,dc:1},
+      {id:4,direction:"ヨコ",text:"ひろきさんの得意料理は？",length:4,row:5,col:0,dr:0,dc:1},
+      {id:5,direction:"タテ",text:"さやこさんの得意料理は？",length:5,row:5,col:0,dr:1,dc:0},
+      {id:6,direction:"タテ",text:"新婦のお名前は？（名字から）",length:6,row:5,col:2,dr:1,dc:0},
+      {id:7,direction:"タテ",text:"二人で楽しんでいるキャラクターは？",length:4,row:7,col:5,dr:1,dc:0},
+      {id:8,direction:"ヨコ",text:"運動会で、みんなと足並みをそろえた競技は？",length:3,row:10,col:4,dr:0,dc:1},
+      {id:9,direction:"ヨコ",text:"歌のタイトル『歩幅を○○○○』に入る言葉は？",length:4,row:11,col:4,dr:0,dc:1}
+    ];
+
+    const storageKey = "wedding-crossword-answers";
+    let activeId = 1;
+    let answers = {};
+
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) answers = JSON.parse(saved) || {};
+    } catch (_) {}
+
+    const board = document.getElementById("board");
+    const clueContainer = document.getElementById("clues");
+    const input = document.getElementById("answer");
+    const saveMessage = document.getElementById("save-message");
+    const celebration = document.getElementById("celebration");
+
+    function activeClue() { return clues.find(clue => clue.id === activeId); }
+    function normalize(value) {
+      return value.replace(/[\s　]/g, "").replace(/[ァ-ヶ]/g, char => String.fromCharCode(char.charCodeAt(0) - 0x60));
+    }
+    function containsCell(clue, row, col) {
+      for (let i = 0; i < clue.length; i += 1) {
+        if (clue.row + clue.dr * i === row && clue.col + clue.dc * i === col) return true;
+      }
+      return false;
+    }
+    function completedCount() {
+      return clues.filter(clue => Array.from(answers[clue.id] || "").length === clue.length).length;
+    }
+    function saveAnswers() {
+      try { localStorage.setItem(storageKey, JSON.stringify(answers)); } catch (_) {}
+    }
+
+    function buildCells() {
+      const map = new Map();
+      clues.forEach(clue => {
+        const chars = Array.from(answers[clue.id] || "");
+        for (let index = 0; index < clue.length; index += 1) {
+          const row = clue.row + clue.dr * index;
+          const col = clue.col + clue.dc * index;
+          const key = row + "-" + col;
+          const prior = map.get(key) || {row,col,numbers:[],char:"",active:false,filled:false};
+          map.set(key, {
+            row,
+            col,
+            numbers:index === 0 ? prior.numbers.concat(clue.id) : prior.numbers,
+            char:chars[index] || prior.char || "",
+            active:clue.id === activeId || prior.active,
+            filled:Boolean(chars[index] || prior.char)
+          });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function renderBoard() {
+      board.replaceChildren();
+      buildCells().forEach(cell => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "cell" + (cell.active ? " active" : "") + (cell.filled ? " filled" : "");
+        button.style.gridRow = String(cell.row + 1);
+        button.style.gridColumn = String(cell.col + 1);
+        button.setAttribute("aria-label", (cell.numbers.join("・") || "交差") + "番のマス " + (cell.char || "未入力"));
+
+        if (cell.numbers.length) {
+          const number = document.createElement("span");
+          number.className = "cell-number";
+          number.textContent = cell.numbers.join("/");
+          button.appendChild(number);
+        }
+        const character = document.createElement("span");
+        character.className = "cell-char";
+        character.textContent = cell.char;
+        button.appendChild(character);
+        button.addEventListener("click", () => {
+          const clue = clues.find(item => containsCell(item, cell.row, cell.col));
+          if (clue) choose(clue.id);
+        });
+        board.appendChild(button);
+      });
+    }
+
+    function renderClues() {
+      clueContainer.replaceChildren();
+      clues.forEach(clue => {
+        const done = Array.from(answers[clue.id] || "").length === clue.length;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "clue" + (clue.id === activeId ? " selected" : "");
+
+        const number = document.createElement("span");
+        number.className = "clue-number";
+        number.textContent = done ? "✓" : String(clue.id);
+        const direction = document.createElement("span");
+        direction.className = "direction" + (clue.direction === "タテ" ? " vertical" : "");
+        direction.textContent = clue.direction;
+        const text = document.createElement("span");
+        text.className = "clue-text";
+        text.textContent = clue.text;
+        const chevron = document.createElement("span");
+        chevron.className = "chevron";
+        chevron.textContent = "›";
+
+        button.append(number,direction,text,chevron);
+        button.addEventListener("click", () => choose(clue.id));
+        clueContainer.appendChild(button);
+      });
+    }
+
+    function render() {
+      const clue = activeClue();
+      const completed = completedCount();
+      const progress = Math.round(completed / clues.length * 100);
+      document.getElementById("completed-count").textContent = String(completed);
+      document.getElementById("progress-percent").textContent = progress + "%";
+      document.getElementById("progress-bar").style.width = progress + "%";
+      document.getElementById("progress-track").setAttribute("aria-label", "進捗 " + progress + "%");
+      document.getElementById("celebrate-again").classList.toggle("show", completed === clues.length);
+      document.getElementById("question-number").textContent = String(clue.id);
+      document.getElementById("question-direction").textContent = clue.direction;
+      document.getElementById("question-length").textContent = clue.length + "文字";
+      document.getElementById("question-text").textContent = clue.text;
+      input.placeholder = clue.length + "文字";
+      input.value = answers[clue.id] || "";
+      renderBoard();
+      renderClues();
+    }
+
+    function choose(id) {
+      activeId = id;
+      saveMessage.classList.remove("show");
+      render();
+      setTimeout(() => {
+        input.scrollIntoView({behavior:"smooth",block:"center"});
+        input.focus({preventScroll:true});
+      },80);
+    }
+
+    function showCelebration() {
+      celebration.hidden = false;
+      document.body.classList.add("modal-open");
+      document.getElementById("close-celebration").focus();
+    }
+    function hideCelebration() {
+      celebration.hidden = true;
+      document.body.classList.remove("modal-open");
+      document.getElementById("celebrate-again").focus();
+    }
+
+    document.getElementById("answer-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const clue = activeClue();
+      const value = Array.from(normalize(input.value)).slice(0, clue.length).join("");
+      if (!value) return;
+      answers[activeId] = value;
+      input.value = value;
+      saveAnswers();
+      saveMessage.classList.add("show");
+      render();
+      saveMessage.classList.add("show");
+
+      if (completedCount() === clues.length) {
+        setTimeout(showCelebration,450);
+        return;
+      }
+      if (Array.from(value).length === clue.length) {
+        const next = clues.find(item => Array.from(answers[item.id] || "").length !== item.length);
+        if (next) setTimeout(() => choose(next.id),550);
+      }
+    });
+
+    document.getElementById("celebrate-again").addEventListener("click",showCelebration);
+    document.getElementById("close-celebration").addEventListener("click",hideCelebration);
+    document.addEventListener("keydown",event => {
+      if (event.key === "Escape" && !celebration.hidden) hideCelebration();
+    });
+
+    const confetti = document.getElementById("confetti");
+    for (let index = 0; index < 28; index += 1) {
+      const piece = document.createElement("i");
+      const colors = ["#d9aa4f","#83aa9a","#e8c980","#d99580"];
+      piece.style.left = ((index * 37) % 100) + "%";
+      piece.style.setProperty("--confetti-color",colors[index % colors.length]);
+      piece.style.setProperty("--duration",(2.7 + (index % 5) * .35) + "s");
+      piece.style.setProperty("--delay",((index % 9) * -.22) + "s");
+      piece.style.setProperty("--rotation",(index * 23) + "deg");
+      piece.style.setProperty("--drift",index % 2 ? "30px" : "-25px");
+      confetti.appendChild(piece);
+    }
+
+    render();
+  </script>
+</body>
+</html>
